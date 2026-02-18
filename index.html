@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="تطبيق رمضان مع مريم وأسامة لمتابعة العبادات والقرآن والأذكار في رمضان 2026.">
+    <title>رمضان مع مريم وأسامة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontSize: {
+              'xs': '0.85rem',
+              'sm': '1rem',
+              'base': '1.15rem',
+              'lg': '1.25rem',
+              'xl': '1.5rem',
+              '2xl': '1.75rem',
+              '3xl': '2.25rem',
+              '4xl': '3rem',
+              '5xl': '4rem',
+            },
+            fontFamily: {
+              sans: ['Cairo', 'system-ui', 'sans-serif'],
+              serif: ['Amiri', 'Georgia', 'serif'],
+            },
+            colors: {
+              // Primary: Deep Teal/Jungle Green (Modern Islamic)
+              emerald: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6',
+                600: '#0d9488',
+                700: '#0f766e', // Main Brand Color
+                800: '#115e59',
+                900: '#134e4a',
+                950: '#042f2e', // Dark Header
+              },
+              // Secondary: Warm Amber/Ochre (Accessible Gold)
+              gold: {
+                50: '#fffbeb',
+                100: '#fef3c7',
+                200: '#fde68a',
+                300: '#fcd34d',
+                400: '#fbbf24',
+                500: '#f59e0b', // Icon Gold
+                600: '#d97706', // Text Gold (Accessible)
+                700: '#b45309',
+                800: '#92400e',
+                900: '#78350f',
+              },
+              // Maryam: Rose/Berry (Mature Pink)
+              pink: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48', // Primary Action
+                700: '#be123c',
+                800: '#9f1239', // Text
+                900: '#881337',
+              },
+              // Osama: Ocean/Sky (Deep Blue)
+              cyan: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7', // Primary Action
+                700: '#0369a1',
+                800: '#075985', // Text
+                900: '#0c4a6e',
+              },
+              // Backgrounds: Slate (Smoother than Gray)
+              gray: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: '#cbd5e1',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                700: '#334155',
+                800: '#1e293b', // Dark Card
+                900: '#0f172a', // Dark Bg
+                950: '#020617', // Darker Bg
+              }
+            },
+            backgroundImage: {
+              'arabesque': "url('https://www.transparenttextures.com/patterns/arabesque.png')",
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              popIn: {
+                 '0%': { opacity: '0', transform: 'scale(0.95)' },
+                 '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              bounceSmall: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' },
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+              'pop-in': 'popIn 0.3s ease-out forwards',
+              'bounce-click': 'bounceSmall 0.2s ease-in-out',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html, body {
+        height: 100%;
+        background-color: #f8fafc; /* Slate-50 */
+      }
+      .dark body {
+        background-color: #020617; /* Slate-950 */
+      }
+      .arabesque-bg {
+        background-color: #0f766e; /* Emerald-700 */
+        background-image: url("https://www.transparenttextures.com/patterns/arabesque.png");
+        background-blend-mode: overlay;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f0fdfa; 
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #042f2e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0f766e; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #0d9488; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.4/client",
+    "lucide-react": "https://esm.sh/lucide-react@^0.574.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="h-full">
+    <div id="root" class="h-full">
+      <!-- Loading State for slower connections -->
+      <div class="flex h-full w-full items-center justify-center bg-emerald-950 text-gold-400 font-sans text-xl">
+        جارٍ تحميل رمضان...
+      </div>
+    </div>
+    <!-- CRITICAL FIX: Linking the entry point -->
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
